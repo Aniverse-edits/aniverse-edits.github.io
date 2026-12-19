@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aman Jha video editor</title>
+<meta name="claude:search" content="Portfolio website for Aman Jha, a video editor. Shows a hero with an editing timeline graphic, a filterable grid of sample projects, tools and skills, services and process, and a contact section. Dark theme with an orange accent, styled like a video editing app. Also known as a showreel site or freelance editor portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a video editing suite. Ruler, tracks and clips frame the page. */
+:root{
+  --bg:#0d0e11; --panel:#16181d; --line:#2a2d35; --text:#eceae4; --muted:#9a9ca5;
+  --accent:#ff7a2f; --accent2:#4fd1c5;
+  --display:"Bricolage Grotesque","Arial Black",sans-serif;
+  --body:"DM Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.tc{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(13,14,17,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.logo{font:800 1.15rem var(--display);text-decoration:none}
+.logo b{color:var(--accent)}
+.nav ul{display:flex;gap:20px;list-style:none;padding:0;font-size:.9rem}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--text)}
+@media (max-width:520px){.nav ul{gap:14px;font-size:.82rem}.nav ul li:nth-child(3){display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Aman<b>.</b>Jha</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 40px}
+.hero .tc{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.rec{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:800;letter-spacing:-.025em;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{max-width:52ch;color:var(--muted);font-size:1.1rem;margin:22px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:700;text-decoration:none;border:1px solid var(--line);transition:transform .15s,background .15s}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#1a0d04}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.pri):hover{background:var(--panel)}
+.tl{margin-top:48px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 16px;overflow:hidden}
+.ruler{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.track{display:flex;gap:4px;margin-bottom:6px;height:34px}
+.clip{border-radius:4px;display:flex;align-items:center;padding:0 10px;font:500 .7rem var(--mono);color:#0d0e11;white-space:nowrap;overflow:hidden;min-width:0}
+.ph{position:relative}
+.ph::after{content:"";position:absolute;top:-6px;bottom:-4px;left:38%;width:2px;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+.ph.go::after{animation:scrub 7s ease-in-out infinite alternate}
+@keyframes scrub{from{left:8%}to{left:86%}}
+@media (max-width:520px){.track{height:28px}.clip{font-size:.62rem;padding:0 6px}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="tc"><span class="rec"></span> VIDEO EDITOR · AVAILABLE FOR PROJECTS</div>
+    <h1>I cut footage into <em>stories</em> people finish watching.</h1>
+    <p class="lead">I'm Aman Jha, a video editor. I turn raw clips into tight reels, YouTube videos and brand films, with pacing, sound and color that keep viewers to the last frame.</p>
+    <div class="btns">
+      <a class="btn pri" href="#work">See my work</a>
+      <a class="btn" href="#contact">Book an edit</a>
+    </div>
+    <div class="tl ph go" aria-hidden="true">
+      <div class="ruler tc"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+      <div class="track">
+        <div class="clip" style="flex:3;background:var(--accent)">A-roll</div>
+        <div class="clip" style="flex:1.2;background:#ffb27d">B-roll</div>
+        <div class="clip" style="flex:2.4;background:var(--accent)">Interview</div>
+        <div class="clip" style="flex:1.5;background:#ffb27d">Cutaway</div>
+      </div>
+      <div class="track">
+        <div class="clip" style="flex:1.4;background:var(--accent2)">Titles</div>
+        <div class="clip" style="flex:.8;background:#2c8f87;color:#eceae4">FX</div>
+        <div class="clip" style="flex:3;background:var(--accent2)">Lower thirds</div>
+        <div class="clip" style="flex:2;background:#2c8f87;color:#eceae4">Transitions</div>
+      </div>
+      <div class="track" style="margin-bottom:0">
+        <div class="clip" style="flex:1;background:#6b6f7b;color:#eceae4">Music</div>
+        <div class="clip" style="flex:1;background:#4a4d57;color:#eceae4">Sound design</div>
+        <div class="clip" style="flex:1;background:#6b6f7b;color:#eceae4">Mix and master</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+section.blk{padding:64px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800}
+.note{font-size:.82rem;color:var(--muted);margin-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:500 .82rem var(--mono);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center}
+.play{width:52px;height:52px;border-radius:50%;background:rgba(13,14,17,.7);display:grid;place-items:center;border:1px solid rgba(255,255,255,.35)}
+.play::before{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(13,14,17,.82);padding:2px 7px;border-radius:3px;color:var(--text)}
+.info{padding:16px}
+.info h3{font-size:1.2rem;font-weight:600;margin:4px 0 6px}
+.info p{font-size:.9rem;color:var(--muted)}
+.card[hidden]{display:none}
+</style>
+<style>
+.feat{margin-bottom:0;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:32px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.feat video{width:100%;aspect-ratio:1/1;border-radius:8px;background:#000;display:block}
+.feat h3{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;margin:8px 0 10px}
+.feat p{color:var(--muted);max-width:44ch}
+@media (max-width:720px){.feat{grid-template-columns:1fr;gap:18px;padding:14px}}
+</style>
+<section class="blk" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>My work</h2>
+      </div>
+    </div>
+    <div class="feat">
+      <video controls playsinline preload="metadata" poster="poster1.jpg" src="edit1.mp4"></video>
+      <div>
+        <span class="tc">FEATURED EDIT · 00:15</span>
+        <h3>Anime edit</h3>
+        <p>Watch the full edit. More projects are coming soon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media (max-width:720px){.cols{grid-template-columns:1fr}}
+.cols h3{font-size:1.2rem;font-weight:600;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.9rem}
+.meter{list-style:none;padding:0;display:grid;gap:14px}
+.meter li{display:grid;gap:6px}
+.meter span{display:flex;justify-content:space-between;font-size:.92rem}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent2)}
+</style>
+<section class="blk" id="tools">
+  <div class="wrap">
+    <div class="head"><h2>Tools and skills</h2></div>
+    <div class="cols">
+      <div>
+        <h3>Software</h3>
+        <ul class="chips">
+          <li>Adobe Premiere Pro</li><li>After Effects</li><li>DaVinci Resolve</li><li>Final Cut Pro</li><li>CapCut</li><li>Audition</li><li>Photoshop</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Strengths <span class="tc" style="font-weight:400">· placeholder levels</span></h3>
+        <ul class="meter">
+          <li><span>Story and pacing<b class="tc">95%</b></span><div class="bar"><i style="width:95%"></i></div></li>
+          <li><span>Color grading<b class="tc">85%</b></span><div class="bar"><i style="width:85%"></i></div></li>
+          <li><span>Motion graphics<b class="tc">80%</b></span><div class="bar"><i style="width:80%"></i></div></li>
+          <li><span>Sound design<b class="tc">78%</b></span><div class="bar"><i style="width:78%"></i></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.svc div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:20px}
+.svc h3{font-size:1.15rem;font-weight:600;margin:6px 0 8px}
+.svc p{font-size:.9rem;color:var(--muted)}
+.steps{display:flex;gap:0;margin-top:40px;flex-wrap:wrap}
+.steps div{flex:1 1 150px;padding:14px 16px;border-top:2px solid var(--line);position:relative}
+.steps div::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.steps b{display:block;font-family:var(--display);font-size:1.05rem}
+.steps span{font-size:.85rem;color:var(--muted)}
+</style>
+<section class="blk" id="services">
+  <div class="wrap">
+    <div class="head"><h2>What I edit</h2></div>
+    <div class="svc">
+      <div><span class="tc">01</span><h3>Reels and shorts</h3><p>Vertical edits for Instagram, TikTok and YouTube Shorts, made to hook in the first second.</p></div>
+      <div><span class="tc">02</span><h3>YouTube videos</h3><p>Full edits with story flow, graphics, captions and thumbnails-ready frames.</p></div>
+      <div><span class="tc">03</span><h3>Brand and promo</h3><p>Ads, product films and explainers with motion graphics and clean sound.</p></div>
+      <div><span class="tc">04</span><h3>Events and weddings</h3><p>Highlight films and full-length edits with color grading and audio cleanup.</p></div>
+    </div>
+    <div class="steps">
+      <div><b>Brief</b><span>You share footage and goals</span></div>
+      <div><b>Rough cut</b><span>Story and pacing first</span></div>
+      <div><b>Polish</b><span>Color, sound, graphics</span></div>
+      <div><b>Deliver</b><span>Revisions, then final export</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+@media (max-width:720px){.contact{grid-template-columns:1fr}}
+.contact h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:800}
+.contact h2 em{font-style:normal;color:var(--accent)}
+.contact p{color:var(--muted);margin-top:14px;max-width:44ch}
+.rows{display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;flex-wrap:wrap}
+.row b{font-weight:500;overflow-wrap:anywhere}
+.copy{font:500 .78rem var(--mono);background:transparent;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:6px 12px;cursor:pointer}
+.copy:hover{border-color:var(--accent2);color:var(--accent2)}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center}
+</style>
+<section class="blk" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Got footage? <em>Let's cut it.</em></h2>
+      <p>Tell me about the project, the length and the deadline. I reply within a day.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><span class="tc">EMAIL</span><b>Aniverseyut@gmail.com</b><button class="copy" type="button" data-v="Aniverseyut@gmail.com">Copy</button></div>
+      <div class="row"><span class="tc">INSTAGRAM</span><b><a href="https://instagram.com/amanjha_120">@amanjha_120</a></b><button class="copy" type="button" data-v="@amanjha_120">Copy</button></div>
+    </div>
+  </div>
+</section>
+<footer><span class="tc">© 2026 AMAN JHA · EDITED WITH CARE · 00:00:00:00</span></footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll(".filters button"),cards=document.querySelectorAll(".card"),count=document.getElementById("count");
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    var f=b.dataset.f,n=0;
+    btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    cards.forEach(function(c){var show=f==="all"||c.dataset.c===f;c.hidden=!show;if(show)n++});
+    count.textContent=n+(n===1?" CLIP":" CLIPS");
+  })});
+  document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){
+    var done=function(t){b.textContent=t;setTimeout(function(){b.textContent="Copy"},1500)};
+    try{navigator.clipboard.writeText(b.dataset.v).then(function(){done("Copied")},function(){done("Select text")})}catch(e){done("Select text")}
+  })});
+})();
+</script>
+</body>
+</html>
