@@ -42,6 +42,8 @@ a{color:inherit}
 #menu a:hover{background:rgba(255,255,255,.09);color:var(--text)}
 #menu a.on{background:var(--text);color:var(--bg)}
 .hire{display:flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:var(--accent);color:#1a0d04;font-weight:700;text-decoration:none;font-size:.95rem;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.hl-short,.hl-xs{display:none}
+.hire,.logo span{white-space:nowrap}
 .hire::after{content:"\2192";transition:transform .25s}
 .hire:hover{transform:scale(1.06);box-shadow:0 8px 24px rgba(255,122,47,.5)}
 .hire:hover::after{transform:translateX(4px)}
@@ -51,10 +53,19 @@ a{color:inherit}
 .burger[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 @media (max-width:700px){
   .burger{display:flex}
-  .hire{padding:10px 16px;font-size:.88rem}
+  .hire{padding:10px 14px;font-size:.84rem}
   #menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#16181d;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.6);padding:10px;gap:2px}
   #menu.open{display:flex}
   #menu a{padding:14px 18px;font-size:1.05rem}
+}
+@media (max-width:700px){
+  .hl-short,.hl-xs{display:none}
+  .hl-long{display:inline}
+  .logo>span:last-child{display:none}
+  .hire{padding:11px 16px;font-size:.88rem}
+  .hire::after{display:none}
+  .navbar{gap:8px}
+  .logo{margin-right:auto}
 }
 section,main{scroll-margin-top:90px}
 </style>
@@ -69,7 +80,7 @@ section,main{scroll-margin-top:90px}
         <a href="#services">Services</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="hire" href="#contact">Hire me</a>
+      <a class="hire" href="#contact"><span class="hl-long">Hire a video editor</span><span class="hl-short">Hire an editor</span><span class="hl-xs">Hire me</span></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
     </div>
   </div>
